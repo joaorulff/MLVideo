@@ -1,3 +1,4 @@
-export type Point = [number, number];
-export type Box = {  points: number[], id: string };
-export type Pose = { points: Point[], id: string };
+export type Box = number[]
+export type Pose = number[][];
+export type Trajectory = { poses: Pose[], boxes: Box[], meta: any };
+

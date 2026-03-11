@@ -59,8 +59,37 @@ export class DOMUtils {
 
     }
 
-    public static async create_video( /*container: HTMLDivElement,*/ videoPath: string, callbacks: any = {} ): Promise<HTMLVideoElement> {
+    public static create_group( 
+
+        svg: d3.Selection<SVGSVGElement, unknown , null, undefined>): d3.Selection<SVGGElement, unknown , null, undefined> {
         
+        // creating group
+        const group: d3.Selection<SVGGElement, unknown , null, undefined> = 
+                svg.append('g');
+
+        return group;
+    }
+
+    public static async create_video( videoPath: string, callbacks: any = {} ): Promise<HTMLVideoElement> {
+
+        // This functions preloads the entire video before creating the video tag.
+        // Ref: https://developer.chrome.com/blog/play-request-was-interrupted
+
+        // const videoTag: HTMLVideoElement = document.createElement('video');
+        // videoTag.load();
+        // videoTag.preload = 'auto'; // Preload the video to ensure it's ready to play
+        
+        // console.log('Fetching')
+        // fetch(videoPath).then( response => {
+        //     console.log(response);
+        // })
+
+        // const videoContent = await fetch(videoPath); 
+        // const blob: Blob = await videoContent.blob();
+        // const objectURL: string = URL.createObjectURL(blob);
+        // videoTag.src = objectURL;
+
+
         return new Promise( (resolve, reject) => {
 
             const video: HTMLVideoElement = document.createElement('video');
@@ -77,7 +106,7 @@ export class DOMUtils {
                 if( 'ontimeupdate' in callbacks ){
                     callbacks['ontimeupdate']();
                 }
-            }, 50)
+            }, 100)
             
             video.onloadeddata = () => {
                 resolve(video);
@@ -85,8 +114,23 @@ export class DOMUtils {
 
         });
 
+
     }
 
+    public static async create_audio( audioPath: string ): Promise<HTMLAudioElement> {
+
+        const audioTag: HTMLAudioElement = document.createElement('audio');
+        audioTag.load();
+
+        const audioContent = await fetch(audioPath); 
+        const blob: Blob = await audioContent.blob();
+        const objectURL: string = URL.createObjectURL(blob);
+
+        audioTag.src = objectURL;
+
+        return audioTag;
+        
+    }
 
 
 
