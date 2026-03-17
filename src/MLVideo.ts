@@ -1,7 +1,7 @@
-import {DOMUtils} from './utils/dom.utils';
+import {DOMUtils} from './utils/dom.utils.js';
 
 // types
-import { Box, Pose, Trajectory } from './types';
+import { Box, Pose, Trajectory } from './types.js';
 
 // external
 import * as d3 from 'd3';
@@ -44,7 +44,7 @@ export class MLVideo {
 
     constructor( public container: HTMLDivElement ){}    
 
-    public set_range_data( range: [number, number], trajectories: any ): void {
+    public set_range_data( range: [number, number], trajectories: Trajectory[] ): void {
         
         // saving trajectory refs 
         this.trajectories = trajectories;
@@ -164,17 +164,17 @@ export class MLVideo {
                     .append('line')
                     .attr('class', 'highlight-trajectory-bone')
                     .attr('x1', (coord: number[][]) => this.xScale(coord[0][0]) )
-                    .attr('y1', (coord: number[][]) => this.xScale(coord[0][1]) )
-                    .attr('x2', (coord: number[][]) => this.yScale(coord[1][0]) )
-                    .attr('y2', (coord: number[][]) => this.xScale(coord[1][1]) )
+                    .attr('y1', (coord: number[][]) => this.yScale(coord[0][1]) )
+                    .attr('x2', (coord: number[][]) => this.xScale(coord[1][0]) )
+                    .attr('y2', (coord: number[][]) => this.yScale(coord[1][1]) )
                     .attr('opacity', 0.3)
                     .style("stroke-width", 4)
                     ,
-                update => update  
+                update => update
                     .attr('x1', (coord: number[][]) => this.xScale(coord[0][0]) )
-                    .attr('y1', (coord: number[][]) => this.xScale(coord[0][1]) )
-                    .attr('x2', (coord: number[][]) => this.yScale(coord[1][0]) )
-                    .attr('y2', (coord: number[][]) => this.xScale(coord[1][1]) ),
+                    .attr('y1', (coord: number[][]) => this.yScale(coord[0][1]) )
+                    .attr('x2', (coord: number[][]) => this.xScale(coord[1][0]) )
+                    .attr('y2', (coord: number[][]) => this.yScale(coord[1][1]) ),
                 exit => exit.remove()
 
             )
@@ -343,16 +343,16 @@ export class MLVideo {
                     .append('line')
                     .attr('class', 'pose-bone')
                     .attr('x1', (coord: number[][]) => this.xScale(coord[0][0]) )
-                    .attr('y1', (coord: number[][]) => this.xScale(coord[0][1]) )
-                    .attr('x2', (coord: number[][]) => this.yScale(coord[1][0]) )
-                    .attr('y2', (coord: number[][]) => this.xScale(coord[1][1]) )
+                    .attr('y1', (coord: number[][]) => this.yScale(coord[0][1]) )
+                    .attr('x2', (coord: number[][]) => this.xScale(coord[1][0]) )
+                    .attr('y2', (coord: number[][]) => this.yScale(coord[1][1]) )
                     .style("stroke", '#4daf4a')
                     .style("stroke-width", 4),
-                update => update  
+                update => update
                     .attr('x1', (coord: number[][]) => this.xScale(coord[0][0]) )
-                    .attr('y1', (coord: number[][]) => this.xScale(coord[0][1]) )
-                    .attr('x2', (coord: number[][]) => this.yScale(coord[1][0]) )
-                    .attr('y2', (coord: number[][]) => this.xScale(coord[1][1]) ),
+                    .attr('y1', (coord: number[][]) => this.yScale(coord[0][1]) )
+                    .attr('x2', (coord: number[][]) => this.xScale(coord[1][0]) )
+                    .attr('y2', (coord: number[][]) => this.yScale(coord[1][1]) ),
                 exit => exit.remove()
 
         )
@@ -389,8 +389,8 @@ export class MLVideo {
         this.boxesGroup = DOMUtils.create_group( this.svg );
 
         // creating scales
-        this.xScale = d3.scaleLinear().domain([0,this.video.videoWidth]).range([0,this.video.offsetWidth]);
-        this.yScale = d3.scaleLinear().domain([0,this.video.videoHeight]).range([0,this.video.offsetHeight]);
+        this.xScale = d3.scaleLinear().domain([0,1]).range([0,containerSize.width]);
+        this.yScale = d3.scaleLinear().domain([0,1]).range([0,containerSize.height]);
 
         // saving callbacks
         this.callbacks = callbacks;

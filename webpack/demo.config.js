@@ -13,7 +13,12 @@ module.exports = {
         rules: [
             {
                 test: /\.ts?$/,
-                use: 'ts-loader',
+                use: {
+                    loader: 'ts-loader',
+                    options: {
+                        configFile: path.resolve(__dirname, '../playground/tsconfig.json')
+                    }
+                },
                 exclude: /node_modules/,
             }
         ]
@@ -28,7 +33,13 @@ module.exports = {
     )],
     
     resolve: {
-        extensions: ['.ts', '.js']
+        extensions: ['.ts', '.js'],
+        extensionAlias: {
+            '.js': ['.ts', '.js']
+        },
+        alias: {
+            'MLVideo': path.resolve(__dirname, '../src')
+        }
     },
     
     // output: {

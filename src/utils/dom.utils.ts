@@ -98,7 +98,7 @@ export class DOMUtils {
             // setting video styles
             video.style.width = '100%';
             video.style.height = '100%';
-            video.style.objectFit = 'cover';
+            video.style.objectFit = 'contain';
             video.controls = false;
             video.muted = true;
             

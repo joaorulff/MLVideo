@@ -13,7 +13,50 @@ A npm local package is provided under ``./package``.
 
 To start a development server run ``npm install`` followed by ``npm run dev``. The server will start on port 4000. The static files must be under ``./playground``.
 
-To generate a new version of the local package run: ```npm run build-dist```. Then, ```npm pack```
+## Build
+
+The library is compiled with TypeScript (no bundler) and outputs two module formats:
+
+1. **CommonJS** — compiled to `dist/cjs/` (includes type declarations)
+2. **ESM** — compiled to `dist/esm/`
+
+To build both formats:
+
+```bash
+npm run build-dist
+```
+
+This runs `tsc` twice: once with [tsconfig.json](tsconfig.json) (CommonJS, with declarations) and once with [tsconfig.esm.json](tsconfig.esm.json) (ESM, no declarations). The `dist/` directory is cleared before each build.
+
+The `package.json` `exports` field maps consumers to the correct format automatically:
+- `require()` resolves to `dist/cjs/index.js`
+- `import` resolves to `dist/esm/index.js`
+- Type declarations resolve to `dist/cjs/index.d.ts`
+
+## Packing
+
+To generate a distributable `.tgz` package:
+
+```bash
+npm run build-dist
+npm pack
+```
+
+`npm pack` creates a `MLVideo-1.0.0.tgz` file containing only the `dist/` directory (as specified by the `files` field in `package.json`). Move it to `./package/` to make it available as a local dependency:
+
+```bash
+mv MLVideo-1.0.0.tgz package/
+```
+
+The playground and any other consuming project can then reference it as a local dependency:
+
+```json
+"dependencies": {
+    "MLVideo": "file:package/MLVideo-1.0.0.tgz"
+}
+```
+
+After updating the package, run `npm install` in the consuming project to pick up the new version.
 
 ## Usage
 
